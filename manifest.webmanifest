@@ -1,7 +1,7 @@
 {
  "name": "Kontrola trvanlivosti",
  "short_name": "Trvanlivost",
- "lang": "cs",
+ "lang": "sk",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
