@@ -49,28 +49,39 @@ dialog .acts{display:grid;gap:10px;margin:16px 0}
 #toast{position:fixed;inset:auto 12px 20px;margin:auto;max-width:460px;background:var(--on);color:var(--onink);border-radius:20px;padding:10px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;z-index:3}#toast button{color:inherit;border-color:currentColor;background:none}
 @media(max-width:700px){nav{position:fixed;left:16px;right:16px;bottom:max(16px,env(safe-area-inset-bottom));box-shadow:0 6px 24px #1d1a2b40;z-index:2}nav a{padding-inline:6px}#toast{bottom:92px}main{padding-top:14px}
 thead{display:none}table,tbody{display:block}tr{display:grid;grid-template-columns:76px minmax(0,1fr);column-gap:10px;background:var(--card);border-radius:20px;padding:10px;margin-bottom:10px}td{padding:0!important;background:none;color:var(--dim);font-size:14px}td:first-child{grid-row:1/5;width:auto}td:nth-child(2){color:var(--ink)}td:nth-child(4),td:nth-child(6),td:last-child{display:none}td button{min-height:0;padding:2px 0}}
-.person{border-top:1px solid var(--line);padding:14px 0;display:grid;gap:10px}.person b{align-self:center;overflow-wrap:anywhere;font-size:18px}.person .row>*{flex:1 1 90px}#people{max-height:90dvh;overflow:auto}#me{font-size:14px}.log{border-top:1px solid var(--line);padding:10px 0;display:grid;overflow-wrap:anywhere}.log b{font-weight:600}.log span{font-size:14px}#hist{max-height:90dvh;overflow:auto}#h-list{margin:12px 0}
+#v-zapsat{max-width:560px;margin:auto}#v-zapsat [data-s]{display:grid;gap:16px}#v-zapsat:focus{outline:0}#v-zapsat h2{font-size:30px;text-wrap:balance}#v-zapsat h2 label{font-weight:inherit}#v-zapsat:not([hidden])~#sampleline,body.wiz #note{display:none}
+.big{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:min(29dvh,240px);border:0;border-radius:30px;color:var(--tile);font-size:26px}.c1{background:var(--exp)}.c2{background:var(--soon)}.big b{font-weight:600}
+.huge{font-size:28px!important;font-weight:600;min-height:76px!important;border-radius:22px!important;border:2px solid var(--line);padding:8px 18px}.huge::placeholder{font-weight:400;font-size:20px;color:var(--dim)}
+.go{min-height:72px;border-radius:26px;border:0;background:var(--exp);color:var(--tile);font-size:22px}.go.alt{background:var(--card);color:var(--ink);font-size:19px;min-height:62px}
+#wtop{display:flex;align-items:center;gap:14px;margin-bottom:22px}#wtop[hidden]{display:none}#wbar{flex:1;display:flex;gap:6px}#wbar i{flex:1;height:8px;border-radius:4px;background:var(--line)}#wbar i.on{background:var(--on)}
+#wprod{display:flex;justify-content:space-between;align-items:center;background:var(--card);border-radius:20px;padding:10px 16px;margin-bottom:20px;gap:10px}#wprod b{display:block;font-size:19px;font-weight:600;overflow-wrap:anywhere}
+#cats{display:grid;grid-template-columns:1fr 1fr;gap:12px}#cats .big{min-height:min(25dvh,190px);font-size:23px;font-weight:600}
+#cam{aspect-ratio:1/1;max-height:56dvh}#cam video{height:100%;max-height:none}#cam::after{inset:30% 8%!important}
+#dmy{display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:10px}#dmy .huge{text-align:center;padding-inline:4px;font-size:34px!important}#dmy.nd{grid-template-columns:1fr 1.35fr}#dmy.nd label:first-child{display:none}
+#v-zapsat .seg{border-width:2px}#v-zapsat .seg label{padding:16px 6px;font-size:18px}#v-zapsat p{min-height:1.45em;margin:0;font-size:18px}.opt{justify-content:center}#okbox{display:grid;justify-items:center;text-align:center;gap:10px;padding:26px 0 14px}#okbox .t{width:130px;height:130px;border-radius:30px;font-size:20px}#okbox .t b{font-size:54px}
+@media(max-width:700px){body.wiz header{display:none}body.wiz main{padding-top:16px;padding-bottom:40px}}
+.person{border-top:1px solid var(--line);padding:14px 0;display:grid;gap:10px}.person b{align-self:center;overflow-wrap:anywhere;font-size:18px}.person .row>*{flex:1 1 90px}#people{max-height:90dvh;overflow:auto}#me{font-size:14px}body.wiz #me,body.wiz #adm{display:none}.log{border-top:1px solid var(--line);padding:10px 0;display:grid;overflow-wrap:anywhere}.log b{font-weight:600}.log span{font-size:14px}#hist{max-height:90dvh;overflow:auto}#h-list{margin:12px 0}
 </style></head><body>
 <header><div><h1>Kontrola trvanlivosti</h1>
 <nav><a href="#dnes">Dnes <span id="cnt"></span></a><a href="#zapsat">Zapsat</a><a href="#prehled">Přehled</a></nav></div></header>
 <main>
 <p id="note" class="small dim">Načítám data…</p>
 <section id="v-dnes"><h2 id="dayname">Dnes</h2><div id="stats"></div><ul id="todo"></ul><div id="none" class="empty" hidden><b>Dnes není co řešit.</b><p class="dim">Zboží se tu objeví, když se bude blížit konec jeho data.</p></div><button class="main" type="button" onclick="location.hash='zapsat'">Zapsat zboží</button></section>
-<section id="v-zapsat" hidden><h2>Zapsat zboží</h2>
-<form class="entry" id="form" novalidate>
-<div id="cam" hidden><video id="video" playsinline muted></video><button type="button" id="camstop">Zavřít kameru</button></div>
-<div class="row"><button type="button" class="main" id="scan">Skenovat</button><button type="button" id="photo">Vyfotit kód</button></div>
-<input type="file" id="file" accept="image/*" capture="environment" hidden>
-<label>Nebo zadejte EAN ručně<input id="ean" inputmode="numeric" autocomplete="off" placeholder="8 nebo 13 číslic"></label>
-<p id="eanmsg" role="status" class="small" style="margin-top:-10px"></p>
-<label class="chk"><input type="checkbox" id="noean">Zboží nemá čárový kód</label>
-<label>Název nebo co to je<input id="name" autocomplete="off"></label>
-<label>Kategorie<select id="cat"></select></label>
-<fieldset><legend>Co je na obalu</legend><div class="seg"><label><input type="radio" name="kind" id="k-dp" value="dp" checked>Spotřebujte do</label><label><input type="radio" name="kind" id="k-dmt" value="dmt">Min. trvanlivost</label></div></fieldset>
-<div class="row"><label>Nejbližší datum<input type="date" id="date"></label><label>Kusů, nepovinné<input type="number" id="qty" min="0" inputmode="numeric"></label></div>
-<label class="chk"><input type="checkbox" id="month">Na obalu je jen měsíc a rok (platí do konce měsíce)</label>
-<p id="ferr" class="err" role="alert"></p>
-<button class="main" id="save">Uložit</button></form></section>
+<section id="v-zapsat" tabindex="-1" hidden>
+<div id="wtop" hidden><button type="button" id="wback">Zpět</button><div id="wbar" role="img"><i></i><i></i><i></i><i></i></div><button type="button" id="wx">Zavřít</button></div>
+<div id="wprod" hidden><span><b id="wp-n"></b><span id="wp-c" class="dim"></span></span><button type="button" class="link" id="wp-e">Změnit</button></div>
+<div data-s="start"><h2>Zapsat zboží</h2><button type="button" class="big c1" id="scan"><svg viewBox="0 0 48 48" width="64" height="64" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M5 14V7a2 2 0 0 1 2-2h7M34 5h7a2 2 0 0 1 2 2v7M43 34v7a2 2 0 0 1-2 2h-7M14 43H7a2 2 0 0 1-2-2v-7M14 15v18M20 15v18M27 15v18M34 15v18"/></svg><b>Skenovat kód</b></button><button type="button" class="big c2" id="man"><svg viewBox="0 0 48 48" width="64" height="64" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="38" height="26" rx="5"/><path d="M13 20h.1M20 20h.1M28 20h.1M35 20h.1M15 29h18"/></svg><b>Zapsat ručně</b></button></div>
+<div data-s="scan" hidden><h2>Namiřte na čárový kód</h2><div id="cam"><video id="video" playsinline muted></video></div><p id="smsg" role="status"></p><button type="button" class="go alt" id="s-man">Zapsat ručně</button><button type="button" class="link" id="photo">Vyfotit kód</button></div>
+<form data-s="ean" hidden novalidate><h2><label for="ean">Číslo pod čárovým kódem</label></h2><input class="huge" id="ean" inputmode="numeric" autocomplete="off" maxlength="13"><p id="eanmsg" role="status"></p><button class="go">Dál</button><button type="button" class="go alt" id="noean">Zboží nemá kód</button></form>
+<form data-s="name" hidden novalidate><h2><label for="name">Co je to za zboží?</label></h2><input class="huge" id="name" autocomplete="off" enterkeyhint="next" placeholder="Třeba Jogurt bílý 150 g"><p id="nmsg" role="status"></p><button class="go">Dál</button></form>
+<div data-s="cat" hidden><h2>Kam patří?</h2><div id="cats"></div></div>
+<form data-s="date" hidden novalidate><h2 id="dh">Jaké datum je na obalu?</h2>
+<div class="seg"><label><input type="radio" name="kind" id="k-dp" value="dp" checked>Spotřebujte do</label><label><input type="radio" name="kind" id="k-dmt" value="dmt">Min. trvanlivost</label></div>
+<div id="dmy"><label>Den<input class="huge" id="dd" inputmode="numeric" maxlength="2" autocomplete="off"></label><label>Měsíc<input class="huge" id="mm" inputmode="numeric" maxlength="2" autocomplete="off"></label><label>Rok<input class="huge" id="yy" inputmode="numeric" maxlength="4" autocomplete="off"></label></div>
+<p id="dmsg" role="status"></p><button class="go" id="save">Uložit</button><button type="button" class="go alt" id="nomore" hidden>Další datum tu není</button>
+<div class="row opt"><button type="button" class="link" id="noday" aria-pressed="false">Na obalu není den</button><button type="button" class="link" id="addqty">Přidat počet kusů</button></div><label id="qtyl" hidden>Počet kusů<input class="huge" id="qty" inputmode="numeric" maxlength="4" autocomplete="off"></label></form>
+<div data-s="done" hidden><div id="okbox" role="status"><span id="oktile"></span><h2 id="okh"></h2><p id="okp"></p></div><button type="button" class="go" id="again">Skenovat další</button><button type="button" class="go alt" id="again2">Zapsat ručně</button><button type="button" class="go alt" id="fin">Hotovo</button></div>
+<input type="file" id="file" accept="image/*" capture="environment" hidden></section>
 <section id="v-prehled" hidden><h2>Přehled</h2>
 <label style="max-width:600px;margin-top:16px">Hledat<input id="q" type="search" placeholder="Název nebo EAN"></label><div id="chips" role="group" aria-label="Stav"></div>
 <details id="more"><summary>Další filtry</summary><div class="filters"><label>Kategorie<select id="fc"><option value="">Všechny</option></select></label><label>Druh data<select id="fk"><option value="">Oba druhy</option><option value="dp">Použitelnost</option><option value="dmt">Min. trvanlivost</option></select></label><label>Datum od<input type="date" id="from"></label><label>Datum do<input type="date" id="to"></label></div></details>
@@ -151,7 +162,7 @@ const days=n=>Math.abs(n)===1?'den':Math.abs(n)>1&&Math.abs(n)<5?'dny':'dní';
 const tile=i=>{const s=state(i),t=mk('span','t '+s),n=left(i.date);t.append(mk('b','',s==='done'?'✓':n<0?'−'+-n:n),s==='done'?'hotovo':days(n));return t};
 const FS=[['open','Vše'],['todo','K vyřízení'],['exp','Prošlé'],['today','Dnes končí'],['soon','Blíží se'],['ok','V pořádku'],['done','Vyřízené']];
 let shown=[],fs='open',items=new Map(),products=new Map(),db=null,sort=['date',1],cur=null,undoFn=null,timer;
-for(const c in LEAD){$('cat').add(new Option(c));$('fc').add(new Option(c))}
+for(const c in LEAD)$('fc').add(new Option(c))
 // uložení: sdílená databáze, nebo jen paměť stránky
 const put=async(col,id,v)=>{const m=col==='items'?items:products,old=m.get(id);v?m.set(id,v):m.delete(id);draw();
   if(db)try{v?await db.doc(col+'/'+id).set(v):await db.doc(col+'/'+id).delete()}catch(e){old?m.set(id,old):m.delete(id);draw();toast('Uložení se nepovedlo. Zkuste to znovu.');throw e}};
@@ -192,48 +203,65 @@ $('d-date').onchange=()=>{const old=items.get(cur),v=$('d-date').value;if(!v||!o
 $('d-del').onclick=()=>{const old=items.get(cur),id=cur;$('dlg').close();put('items',id,null).then(()=>toast('Záznam smazán.',()=>safe(put('items',id,old))),()=>{})};
 $('d-close').onclick=()=>$('dlg').close();
 $('wipe').onclick=async()=>{try{for(const[c,m]of[['items',items],['products',products]])for(const[id,v]of[...m])if(v.sample)await put(c,id,null);toast('Ukázková data jsou smazaná.')}catch{}};
-// EAN
+// zápis po krocích
 const clean=s=>{s=s.replace(/\D/g,'');return s.length===12?'0'+s:s};
 const valid=s=>(s.length===8||s.length===13)&&[...s].reverse().reduce((a,c,i)=>a+c*(i%2?3:1),0)%10===0;
-let last='';
-function checkEan(){const e=clean($('ean').value),m=$('eanmsg');m.className='small';if(!e){m.textContent='';last='';return}
-  if(!valid(e)){m.textContent=e.length>=13?'EAN nesedí, zkontrolujte číslice.':'';if(e.length>=13)m.className='small err';last='';return}
-  if(e===last)return;last=e;const p=products.get(e);if(p){$('name').value=p.name;$('cat').value=p.cat;$(p.kind==='dmt'?'k-dmt':'k-dp').checked=true;m.textContent='Známý výrobek, stačí zapsat datum.';$('date').focus()}
-  else{m.textContent='Nový výrobek. Doplňte název, příště se vyplní sám.';$('name').focus()}}
-$('ean').addEventListener('input',checkEan);
-$('noean').onchange=()=>{$('ean').disabled=$('noean').checked;if($('noean').checked){$('ean').value='';checkEan();$('name').focus()}};
-function reset(){$('form').reset();$('ean').disabled=false;$('eanmsg').textContent=$('ferr').textContent='';last=''}
-function fill(i){reset();if(i.ean){$('ean').value=i.ean;last=i.ean}else{$('noean').checked=true;$('ean').disabled=true}$('name').value=i.name;$('cat').value=i.cat;$(i.kind==='dmt'?'k-dmt':'k-dp').checked=true}
-$('form').onsubmit=async ev=>{ev.preventDefault();const no=$('noean').checked,ean=no?'':clean($('ean').value),name=$('name').value.trim();let date=$('date').value;
-  const er=!no&&!valid(ean)?'Zadejte platný EAN (8 nebo 13 číslic), nebo zaškrtněte, že zboží kód nemá.':!name?'Doplňte název zboží.':!date?'Doplňte datum.':'';$('ferr').textContent=er;if(er)return;
-  if($('month').checked){const[y,m]=date.split('-');date=iso(new Date(+y,+m,0))}
-  const kind=$('k-dmt').checked?'dmt':'dp',cat=$('cat').value,qty=+$('qty').value||null;
+const ORDER={start:0,scan:1,ean:1,name:2,cat:3,date:4,done:0},CAT={'Chlazené':'#bfe3f2','Pečivo':'#f2dab4','Trvanlivé':'#dccff7','Mražené':'#b8c8ee'};
+let W={},step='start',hist=[];
+const wiz=()=>document.body.classList.toggle('wiz',step!=='start'&&!$('v-zapsat').hidden);
+function show(s,back){if(!back&&step!==s)hist.push(step);if(s==='start'||s==='done')hist=[];if(s!=='scan')endLive();step=s;
+  document.querySelectorAll('[data-s]').forEach(e=>e.hidden=e.dataset.s!==s);const n=ORDER[s];$('wtop').hidden=!n;$('wback').style.visibility=hist.length?'':'hidden';$('wbar').ariaLabel=`Krok ${n} ze 4`;[...$('wbar').children].forEach((e,i)=>e.classList.toggle('on',i<n));
+  $('wprod').hidden=!(W.name&&(s==='cat'||s==='date'));$('wp-n').textContent=W.name||'';$('wp-c').textContent=s==='date'?W.cat:'';$('wp-e').hidden=s!=='date';wiz();scrollTo(0,0);
+  $({ean:'ean',name:'name',date:W.noday?'mm':'dd'}[s]||'v-zapsat').focus({preventScroll:true})}
+function reset(){W={};for(const i of['ean','name','dd','mm','yy','qty'])$(i).value='';for(const i of['eanmsg','nmsg','dmsg','smsg'])$(i).textContent='';$('qtyl').hidden=true;$('addqty').hidden=false;$('nomore').hidden=true;$('dh').textContent='Jaké datum je na obalu?';noday(false);hist=[];show('start',true)}
+function noday(on){W.noday=on;$('dmy').classList.toggle('nd',on);$('noday').setAttribute('aria-pressed',on);$('noday').textContent=on?'Na obalu je i den':'Na obalu není den';hint()}
+const kind=k=>$(k==='dmt'?'k-dmt':'k-dp').checked=true;
+// po vyřízení: stejné zboží, chybí jen datum
+function fill(i){reset();W={ean:i.ean||'',name:i.name,cat:i.cat};$('name').value=i.name;kind(i.kind);$('dh').textContent='Je v regálu další datum?';$('nomore').hidden=false;show('date',true)}
+function code(e){W.ean=e;const p=products.get(e);if(p){W.name=p.name;W.cat=p.cat;$('name').value=p.name;kind(p.kind);show('date')}else{W.name='';$('name').value='';$('nmsg').textContent='Nový výrobek. Příště se název doplní sám.';show('name')}}
+document.querySelector('[data-s=ean]').onsubmit=e=>{e.preventDefault();const c=clean($('ean').value);if(!valid(c)){$('eanmsg').className='err';$('ean').focus();return $('eanmsg').textContent='Číslo nesedí. Má mít 8 nebo 13 číslic.'}code(c)};
+$('ean').oninput=()=>{$('eanmsg').textContent='';const c=clean($('ean').value);if(c.length===13&&valid(c))code(c)};
+$('noean').onclick=()=>{W.ean='';$('nmsg').textContent='';show('name')};
+document.querySelector('[data-s=name]').onsubmit=e=>{e.preventDefault();const n=$('name').value.trim();if(!n){$('nmsg').className='err';$('name').focus();return $('nmsg').textContent='Napište název zboží.'}$('nmsg').className='';W.name=n;show('cat')};
+$('cats').append(...Object.keys(LEAD).map(c=>{const b=mk('button','big',c);b.type='button';b.style.background=CAT[c];b.onclick=()=>{W.cat=c;kind(c==='Chlazené'?'dp':'dmt');show('date')};return b}));
+$('wp-e').onclick=()=>show('name');
+$('wback').onclick=()=>{const s=hist.pop();s==='scan'?startScan(true):show(s||'start',true)};
+$('wx').onclick=$('fin').onclick=$('nomore').onclick=()=>{reset();location.hash='dnes'};
+$('man').onclick=$('s-man').onclick=()=>show('ean');$('again2').onclick=()=>{reset();show('ean')};
+// datum: tři velká pole, kurzor skáče sám
+function theDate(){const m=+$('mm').value,Y=$('yy').value,y=Y.length===2?2000+ +Y:Y.length===4?+Y:0;if(!y||y<2020||y>2099||m<1||m>12)return'';const d=W.noday?new Date(y,m,0).getDate():+$('dd').value,x=new Date(y,m-1,d);return d&&x.getMonth()===m-1?iso(x):''}
+function hint(){const d=theDate(),full=(W.noday||$('dd').value)&&$('mm').value&&$('yy').value.length>1&&$('yy').value!=='20',n=d?left(d):0;$('dmsg').className=full&&!d||d&&n<0?'err':'';
+  $('dmsg').textContent=d?(n<0?`Pozor, ${fmt(d)} už prošlo.`:n===0?'Končí dnes.':`${fmt(d)}, zbývá ${n} ${days(n)}.`):full?'Takové datum neexistuje.':''}
+const D=['dd','mm','yy'];D.forEach((id,k)=>{const e=$(id);e.oninput=()=>{e.value=e.value.replace(/\D/g,'');hint();if(k<2&&(e.value.length===2||+e.value>(k?1:3)))$(D[k+1]).focus()};e.onkeydown=v=>{if(v.key==='Backspace'&&!e.value&&k>(W.noday?1:0)){$(D[k-1]).focus()}};e.onfocus=()=>e.select()});
+$('noday').onclick=()=>{noday(!W.noday);$(W.noday?'mm':'dd').focus()};$('addqty').onclick=()=>{$('qtyl').hidden=false;$('addqty').hidden=true;$('qty').focus()};
+document.querySelector('[data-s=date]').onsubmit=async ev=>{ev.preventDefault();const date=theDate();if(!date){$('dmsg').className='err';$('dmsg').textContent=W.noday?'Doplňte měsíc a rok.':'Doplňte den, měsíc a rok.';return}
+  const{ean,name,cat}=W,kind=$('k-dmt').checked?'dmt':'dp',qty=+$('qty').value.replace(/\D/g,'')||null,b=$('save');
   const ex=[...items].find(([,i])=>i.status!=='done'&&(ean?i.ean===ean:!i.ean&&i.name.toLowerCase()===name.toLowerCase()));
-  $('save').disabled=true;$('save').textContent='Ukládám…';try{if(ean){const p=products.get(ean);if(!p||p.name!==name||p.cat!==cat||p.kind!==kind)await put('products',ean,{name,cat,kind})}
-    if(ex&&ex[1].date<date){toast(`Už se hlídá dřívější datum ${fmt(ex[1].date)}. Nové zapište, až se vyprodá.`);reset();return}
-    const id=ex?ex[0]:crypto.randomUUID();await put('items',id,{ean,name,cat,kind,date,qty,status:'open',sale:ex&&ex[1].date===date?!!ex[1].sale:false,created:Date.now()});
-    reset();toast(`Uloženo: ${name}, ${fmt(date)}.`);$('ean').focus()}catch{}finally{$('save').disabled=false;$('save').textContent='Uložit'}};
+  b.disabled=true;b.textContent='Ukládám…';try{if(ean){const p=products.get(ean);if(!p||p.name!==name||p.cat!==cat||p.kind!==kind)await put('products',ean,{name,cat,kind})}
+    const keep=ex&&ex[1].date<date;if(!keep){const id=ex?ex[0]:crypto.randomUUID();await put('items',id,{ean,name,cat,kind,date,qty,status:'open',sale:ex&&ex[1].date===date?!!ex[1].sale:false,created:Date.now()})}
+    $('toast').hidden=true;reset();$('oktile').replaceChildren(tile(keep?ex[1]:{date,cat,status:'open'}));$('okh').textContent=keep?'Už se hlídá dřívější datum':'Uloženo';$('okp').textContent=keep?`${name}: ${fmt(ex[1].date)}. Nové zapište, až se vyprodá.`:`${name}, ${fmt(date)}`;show('done')}
+  catch{}finally{b.disabled=false;b.textContent='Uložit'}};
 // skener
 let lib;
 const load=()=>lib??=new Promise((ok,no)=>{const s=mk('script');s.src='zxing.js';s.onload=()=>ok(window.ZXing);s.onerror=()=>{lib=null;no(Error('lib'))};document.head.append(s)});
 async function mkReader(){const Z=await load(),F=Z.BarcodeFormat;return new Z.BrowserMultiFormatReader(new Map([[Z.DecodeHintType.POSSIBLE_FORMATS,[F.EAN_13,F.EAN_8,F.UPC_A]],[Z.DecodeHintType.TRY_HARDER,true]]),200)}
-const say=(t,bad)=>{$('eanmsg').textContent=t;$('eanmsg').className='small'+(bad?' err':'')};
-const stop=()=>{endLive();$('cam').hidden=true};
-function got(t){stop();navigator.vibrate?.(80);$('noean').checked=false;$('ean').disabled=false;$('ean').value=t;last='';checkEan()}
-$('camstop').onclick=stop;
+const say=(t,bad)=>{const e=$(step==='scan'?'smsg':'eanmsg');e.textContent=t;e.className=bad?'err':''};
+const stop=()=>endLive();
+function got(t){stop();navigator.vibrate?.(80);code(clean(t))}
 let live;const endLive=()=>{live?.getTracks().forEach(t=>t.stop());live=null;$('video').srcObject=null};
 // čtečka: vestavěná v Androidu, jinak knihovna nad snímkem z kamery
 async function detector(){if('BarcodeDetector'in window&&(await BarcodeDetector.getSupportedFormats()).includes('ean_13')){const d=new BarcodeDetector({formats:['ean_13','ean_8','upc_a']});return async v=>(await d.detect(v)).map(x=>x.rawValue)}
   const r=await mkReader(),Z=window.ZXing,c=mk('canvas'),x=c.getContext('2d',{willReadFrequently:true});
   return async v=>{const k=Math.min(1,900/v.videoWidth);c.width=v.videoWidth*k;c.height=v.videoHeight*k;x.drawImage(v,0,0,c.width,c.height);try{return[r.decodeBitmap(new Z.BinaryBitmap(new Z.HybridBinarizer(new Z.HTMLCanvasElementLuminanceSource(c)))).getText()]}catch{return[]}}}
-$('scan').onclick=async()=>{stop();say('Spouštím kameru…');try{const read=await detector(),st=live=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1280}}}),v=$('video');v.srcObject=st;$('cam').hidden=false;await v.play();say('Namiřte kameru na čárový kód.');
+const startScan=async back=>{stop();$('cam').hidden=false;show('scan',back);say('Spouštím kameru…');try{const read=await detector(),st=live=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1280}}}),v=$('video');if(step!=='scan'){st.getTracks().forEach(t=>t.stop());return live=null}v.srcObject=st;await v.play();say('Přečte se sám.');
   const tick=async()=>{if(live!==st)return;let t;try{t=(await read(v)).find(e=>valid(clean(e)))}catch{}if(live!==st)return;t?got(t):setTimeout(tick,120)};tick()}
-  catch(e){stop();say(e.message==='lib'?'Skener se nepodařilo načíst. Zadejte EAN ručně.':'Kamera tu není dostupná. Použijte „Vyfotit kód“, nebo zadejte EAN ručně.',true)}};
-$('photo').onclick=()=>$('file').click();
-$('file').onchange=async()=>{const f=$('file').files[0];$('file').value='';if(!f)return;say('Čtu kód z fotky…');let r;try{r=await mkReader()}catch{return say('Skener se nepodařilo načíst. Zadejte EAN ručně.',true)}
+  catch(e){if(step!=='scan')return;stop();$('cam').hidden=true;say(e.message==='lib'?'Skener se nepodařilo načíst. Zapište kód ručně.':'Kamera tu není dostupná. Kód vyfoťte, nebo zapište ručně.',true)}};
+$('scan').onclick=()=>startScan();$('again').onclick=()=>{reset();startScan()};
+$('photo').onclick=()=>{stop();$('cam').hidden=true;say('');$('file').click()};
+$('file').onchange=async()=>{const f=$('file').files[0];$('file').value='';if(!f)return;say('Čtu kód z fotky…');let r;try{r=await mkReader()}catch{return say('Skener se nepodařilo načíst. Zapište kód ručně.',true)}
   const url=URL.createObjectURL(f);try{const im=new Image();im.src=url;await im.decode();
   for(const max of[1400,800,2200]){const k=Math.min(1,max/Math.max(im.width,im.height)),c=mk('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);const j=new Image();j.src=c.toDataURL('image/png');await j.decode();try{const x=await r.decodeFromImageElement(j);return got(x.getText())}catch{}}
-  say('Kód se na fotce nenašel. Vyfoťte ho zblízka a rovně, nebo zadejte EAN ručně.',true)}catch{say('Fotku se nepodařilo otevřít.',true)}finally{URL.revokeObjectURL(url)}};
+  say('Kód se na fotce nenašel. Vyfoťte ho zblízka a rovně, nebo ho zapište ručně.',true)}catch{say('Fotku se nepodařilo otevřít.',true)}finally{URL.revokeObjectURL(url)}};
 // export do Excelu: přesně to, co je vidět po filtrování
 let xl;const loadX=()=>xl??=new Promise((ok,no)=>{const s=mk('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=()=>ok(window.XLSX);s.onerror=()=>{xl=null;no(Error('lib'))};document.head.append(s)});
 const serial=s=>({t:'n',v:utc(s)/DAY+25569,z:'d.m.yyyy'}),txt=v=>({t:'s',v:String(v??'')});
@@ -245,9 +273,9 @@ $('xls').onclick=async()=>{const b=$('xls');b.disabled=true;try{const X=await lo
   await dl.save({filename:`trvanlivost-${today()}.xlsx`,data:new Blob([sheet(X,shown)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})});toast('Soubor pro Excel je připravený.')}
   catch(e){toast(e?.message==='lib'?'Export se nepodařilo načíst. Zkuste to znovu.':e?.code==='declined'?'Stažení zrušeno.':e?.code==='host_unavailable'?'Tahle aplikace neumí soubor uložit. Otevřete stránku v prohlížeči nebo na počítači.':'Soubor se nestáhl. Zkuste to znovu, případně na počítači.')}finally{b.disabled=!shown.length}};
 // obrazovky
-function route(){const v=['dnes','zapsat','prehled'].includes(location.hash.slice(1))?location.hash.slice(1):'dnes';for(const x of['dnes','zapsat','prehled'])$('v-'+x).hidden=x!==v;document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(v!=='zapsat')stop();draw()}
+function route(){const v=['dnes','zapsat','prehled'].includes(location.hash.slice(1))?location.hash.slice(1):'dnes';for(const x of['dnes','zapsat','prehled'])$('v-'+x).hidden=x!==v;document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(v!=='zapsat'){if(step==='scan'||step==='done')reset();stop()}wiz();draw()}
 addEventListener('hashchange',route);route();
-document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else draw()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else{draw();if(step==='scan'&&!$('cam').hidden&&!live)startScan(true)}});
 // data
 function demo(){const d=n=>{const x=new Date();x.setDate(x.getDate()+n);return iso(x)};[['Šunka výběrová 100 g','Chlazené','dp',-1,4],['Sušenky máslové 200 g','Trvanlivé','dmt',-1,7],['Kuřecí prsa 500 g','Chlazené','dp',0,3],['Jogurt bílý 150 g','Chlazené','dp',2,6],['Těstoviny 500 g','Trvanlivé','dmt',140,12]].forEach(([name,cat,kind,n,qty],k)=>items.set('u'+k,{name,cat,kind,date:d(n),qty,ean:'',status:'open',sample:true}))}
 (async()=>{db=await window.claude?.use?.('db').catch(()=>null)??null;
