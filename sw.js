@@ -1,5 +1,5 @@
 // Nejdřív síť, při výpadku uložená kopie stránky. Data tabulky se neukládají.
-const C='trvanlivost-5';
+const C='trvanlivost-6';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['./','zxing.js','manifest.webmanifest','icon-192.png'])))});
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;
